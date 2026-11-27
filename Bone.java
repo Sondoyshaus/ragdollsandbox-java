@@ -4,14 +4,16 @@ import java.util.List;
 public class Bone {
     public String name;
     public double mass;
+    public double radius;
     public double posX, posY, posZ;
     public double velX, velY, velZ;
     public double forceX, forceY, forceZ;
     public List<Joint> connectedJoints;
 
-    public Bone(String name, double mass, double x, double y, double z) {
+    public Bone(String name, double mass, double radius, double x, double y, double z) {
         this.name = name;
         this.mass = mass;
+        this.radius = radius;
         this.posX = x;
         this.posY = y;
         this.posZ = z;
@@ -27,7 +29,7 @@ public class Bone {
         this.forceZ += fz;
     }
 
-    public void updatePhysics(double dt, double groundLevel) {
+    public void updatePhysics(double dt) {
         double accelX = forceX / mass;
         double accelY = forceY / mass;
         double accelZ = forceZ / mass;
@@ -39,13 +41,6 @@ public class Bone {
         posX += velX * dt;
         posY += velY * dt;
         posZ += velZ * dt;
-
-        if (posY < groundLevel) {
-            posY = groundLevel;
-            velY = -velY * 0.2; 
-            velX *= 0.8; 
-            velZ *= 0.8;
-        }
 
         forceX = 0.0;
         forceY = 0.0;
